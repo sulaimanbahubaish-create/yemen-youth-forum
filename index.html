@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ملتقى الشباب">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>ملتقى شباب اليمن</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, trustworthy ledger of a youth institute — calm, exact, nothing hidden
+IDEA: a bound receipt book / treasurer's ledger with the institute's seal
+PICTURE: the maroon chevron band carrying the live balance, with category bars
+COLOUR and TYPE: logo maroon #4a1214 dominant, paper white, logo red #e21e26 accent; Reem Kufi titles + IBM Plex Sans Arabic
+LAYOUT: maroon header band with both seals, balance ledger, then tabs: add / log / monthly letters */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3f1,#140a0b);--card:light-dark(#fff,#211415);--ink:light-dark(#1c1112,#f3eceb);--mut:light-dark(#6d5e5f,#b8a8a8);--line:light-dark(#e6dcda,#3a2627);--mar:#4a1214;--mar2:#6b1d20;--red:#e21e26;--grn:light-dark(#17703f,#5fd18f);--paper:#f2eeec}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+button,input,select,textarea{font:inherit;color:inherit}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--mar);color:var(--paper);position:relative;overflow:hidden}
+header svg.chev{position:absolute;inset:auto 0 -2px 0;width:100%;height:120px;opacity:.12}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative}
+.seals{display:flex;gap:8px}
+.seals img{width:56px;height:56px;border-radius:50%;background:#fff;object-fit:cover;box-shadow:0 2px 10px #0005}
+.seals img.ch{border-radius:14px}
+.brand{flex:1 1 200px}.acts2{display:flex;gap:8px}@media(max-width:600px){.acts2{width:100%}.acts2 .chip{flex:1}}
+.brand h1{font:700 clamp(24px,5vw,40px)/1.1 "Reem Kufi",sans-serif;white-space:nowrap;margin:0}
+.brand p{margin:2px 0 0;opacity:.8;font-size:14px}
+.chip{border:1px solid #fff4;background:#fff1;color:#fff;border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip b{color:#ffd2d3}
+.ledger{position:relative;margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.tile{background:#fff1;border:1px solid #fff2;border-radius:16px;padding:14px 16px}
+.tile small{opacity:.75;font-size:13px}
+.tile .big{font-size:clamp(24px,4vw,34px);font-weight:700;line-height:1.15;white-space:nowrap}
+.tile .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;white-space:nowrap}
+.inc{color:#9df0bd}.exp{color:#ffb3b5}
+nav.tabs{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{background:none;border:0;padding:10px 4px;min-height:60px;cursor:pointer;color:var(--mut);font-size:13px;display:grid;justify-items:center;gap:2px}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button.on{color:var(--red);font-weight:700}
+@media(min-width:900px){nav.tabs{position:sticky;top:0;inset:auto;max-width:1100px;margin:0 auto;border:0;border-bottom:1px solid var(--line);grid-auto-columns:max-content;justify-content:start;gap:8px;background:var(--bg)}nav.tabs button{grid-auto-flow:column;min-height:52px;padding:0 16px;font-size:15px}body{padding-bottom:0}}
+section.view{display:none}section.view.on{display:block}
+h2{font:700 clamp(24px,3.4vw,32px)/1.15 "Reem Kufi",sans-serif;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.bars{display:grid;gap:10px}
+.bar .l{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.bar .l span:last-child{white-space:nowrap;font-weight:500}
+.bar .t{height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:linear-gradient(90deg,var(--mar2),var(--red));border-radius:9px}
+form{display:grid;gap:14px;max-width:640px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--card);min-height:46px;cursor:pointer}
+.seg button.on{background:var(--mar);color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;min-height:48px;padding:0 20px;font-weight:700;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:16px;text-align:center;color:var(--mut);cursor:pointer}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs img,.thumbs .pdf{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer;background:var(--bg);display:grid;place-items:center;font-size:12px;color:var(--mut);text-decoration:none}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:14px}
+@media(max-width:600px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+.list{display:grid;gap:10px}
+.ent{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700}
+.ico.expense{background:var(--red)}.ico.income{background:var(--grn)}.ico.doc{background:var(--mar)}
+.ent .amt{font-weight:700;white-space:nowrap;font-size:17px}
+.amt.expense{color:var(--red)}.amt.income{color:var(--grn)}
+.meta{color:var(--mut);font-size:13px}
+.ent .acts{grid-column:2/-1;display:flex;gap:8px;flex-wrap:wrap}
+.mini{border:1px solid var(--line);background:none;border-radius:9px;padding:4px 10px;min-height:36px;cursor:pointer;font-size:13px}
+.ok{color:var(--grn);font-size:13px;font-weight:700}
+.empty{color:var(--mut);text-align:center;padding:30px 10px}
+.note{background:light-dark(#fff4e5,#2c1d0c);border:1px solid light-dark(#f0d4a8,#5a3e17);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.letter{white-space:pre-wrap;line-height:1.9;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;border-top:6px solid var(--mar)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:start}
+td.n{text-align:end;white-space:nowrap}
+.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:20;padding:16px}
+.modal.on{display:grid}
+.modal .card{max-width:420px;width:100%}
+.modal img{max-width:100%;max-height:80vh;border-radius:12px;display:block;margin:auto}
+.toast{position:fixed;bottom:96px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .3s;z-index:30;pointer-events:none}
+.toast.on{opacity:1}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+[hidden]{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:16px}
+.stats .card b{display:block;font-size:28px;line-height:1.2}
+.act{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.act .meta{grid-column:1/-1}
+.scroll{overflow-x:auto}#pt{min-width:820px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header.band{padding-top:max(env(safe-area-inset-top),20px)}
+.auth{min-height:100vh;min-height:100dvh;background:var(--mar);color:var(--paper);display:grid;place-items:center;padding:max(env(safe-area-inset-top),24px) 16px 24px;position:relative;overflow:hidden}
+.auth svg.chev{position:absolute;inset:auto 0 0 0;width:100%;height:160px;opacity:.12}
+.auth .box{width:100%;max-width:420px;position:relative}
+.auth .seals{justify-content:center;margin-bottom:12px}.auth .seals img{width:76px;height:76px}
+.auth h1{font:700 clamp(28px,7vw,40px)/1.1 "Reem Kufi",sans-serif;text-align:center;margin:0}
+.auth .sub{text-align:center;opacity:.8;margin:4px 0 18px}
+.auth .card{color:var(--ink)}
+.auth .seg{margin-bottom:14px}
+.auth form{max-width:none}
+.auth .lnk{background:none;border:0;color:var(--red);cursor:pointer;padding:6px 0;min-height:36px;font-size:14px;justify-self:start}
+.auth .msg{font-size:14px;padding:10px 12px;border-radius:10px;background:light-dark(#fdecec,#3a1416);color:light-dark(#8a1218,#ffb3b5)}
+.auth .msg.good{background:light-dark(#e8f6ee,#10301e);color:var(--grn)}
+.auth .lang{position:absolute;top:max(env(safe-area-inset-top),12px);inset-inline-end:12px}
+#app[hidden],#auth[hidden]{display:none!important}
+body.noapp{padding-bottom:0}
+/* light header: white band, maroon ink, the seal does the colour work */
+header,.auth{color-scheme:light}
+header{background:#fff;color:#2b0d0f;border-bottom:1px solid #efe6e4;box-shadow:0 6px 24px -18px #4a121440}
+header svg.chev path,.auth svg.chev path{fill:#4a1214}
+header svg.chev{opacity:.05}
+.seals img{box-shadow:0 1px 2px #4a121418,0 6px 16px -8px #4a121455;border:1px solid #f0e8e6}
+.brand h1{color:#4a1214}
+.brand p{color:#8a6f71;opacity:1}
+.chip{border:1px solid #e9dedc;background:#fbf8f7;color:#4a1214;font-weight:500}
+.chip b{color:#c8102e}
+.tile{background:#faf6f5;border:1px solid #f0e6e4}
+.tile small{color:#7d6466;opacity:1}
+.tile .big{color:#4a1214}
+.tile .row span:first-child{color:#6f5a5c}
+.inc{color:#17703f}.exp{color:#c1121f}
+.auth{background:#fff;color:#2b0d0f}
+.auth svg.chev{opacity:.05}
+.auth h1{color:#4a1214}
+.auth .sub{color:#8a6f71;opacity:1}
+.auth .card{background:#fff;box-shadow:0 10px 40px -20px #4a121466}
+.setup{max-width:560px;margin:40px auto;padding:20px}
+</style>
+</head>
+<body class="noapp">
+<!-- ============ LOGIN / REGISTER ============ -->
+<div class="auth" id="auth" hidden>
+<svg class="chev" viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 160 Q300 60 600 0 Q900 60 1200 160 L1050 160 Q850 90 600 60 Q350 90 150 160Z" fill="#fff"/></svg>
+<button class="chip lang" id="lang2">English</button>
+<div class="box">
+<div class="seals"><img src="logo.png" alt=""><img class="ch" src="chevron.png" alt=""></div>
+<h1 data-t="name">ملتقى شباب اليمن</h1>
+<p class="sub" data-t="tag">سجل الشفافية المالية</p>
+<div class="card">
+<div class="seg" id="authSeg" style="grid-template-columns:1fr 1fr"><button type="button" data-a="login" class="on" data-t="login">تسجيل الدخول</button><button type="button" data-a="reg" data-t="register">حساب جديد</button></div>
+<form id="loginF">
+<label><span data-t="email">البريد الإلكتروني</span><input id="lEmail" type="email" required autocomplete="email" dir="ltr"></label>
+<label><span data-t="password">كلمة المرور</span><input id="lPass" type="password" required autocomplete="current-password" dir="ltr"></label>
+<button class="btn" data-t="login">تسجيل الدخول</button>
+<button type="button" class="lnk" id="forgot" data-t="forgot">نسيت كلمة المرور؟</button>
+</form>
+<form id="regF" hidden>
+<label><span data-t="fName">الاسم الكامل</span><input id="rName" required maxlength="60" autocomplete="name"></label>
+<label><span data-t="fPhone">رقم الهاتف (اختياري)</span><input id="rPhone" type="tel" maxlength="25" autocomplete="tel" dir="ltr"></label>
+<label><span data-t="fRole">صفتك في الملتقى (اختياري)</span><input id="rRole" maxlength="60"></label>
+<label><span data-t="email">البريد الإلكتروني</span><input id="rEmail" type="email" required autocomplete="email" dir="ltr"></label>
+<label><span data-t="passNew">كلمة المرور (٦ أحرف على الأقل)</span><input id="rPass" type="password" required minlength="6" autocomplete="new-password" dir="ltr"></label>
+<p class="meta" data-t="privacy" style="margin:0">يُحفظ اسمك ووقت زيارتك وما تضيفه، وتطّلع عليه إدارة الملتقى.</p>
+<button class="btn" data-t="createAcc">إنشاء الحساب</button>
+</form>
+<div class="msg" id="authMsg" hidden style="margin-top:12px"></div>
+</div>
+</div>
+</div>
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+<header class="band">
+<svg class="chev" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 120 Q300 40 600 0 Q900 40 1200 120 L1200 120 L1050 120 Q850 70 600 45 Q350 70 150 120Z" fill="#fff"/></svg>
+<div class="wrap">
+<div class="top">
+<div class="seals"><img src="logo.png" alt=""><img class="ch" src="chevron.png" alt=""></div>
+<div class="brand"><h1 data-t="name">ملتقى شباب اليمن</h1><p data-t="tag">سجل الشفافية المالية</p></div>
+<div class="acts2"><button class="chip" id="who"></button><button class="chip" id="lang">English</button></div>
+</div>
+<div class="ledger" id="ledger"></div>
+</div>
+</header>
+<nav class="tabs" id="tabs">
+<button data-v="sum" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="tSum">الملخص</span></button>
+<button data-v="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span data-t="tAdd">إضافة</span></button>
+<button data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span data-t="tLog">السجل</span></button>
+<button data-v="let"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg><span data-t="tLet">الخطابات</span></button>
+<button data-v="adm" id="admTab" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span data-t="tAdm">المدير</span></button>
+</nav>
+<main class="band"><div class="wrap">
+<div id="status" class="note" hidden></div>
+<section class="view on" id="v-sum">
+<h2 id="sumTitle"></h2>
+<div class="grid2">
+<div class="card"><h3 data-t="byCat" style="margin-top:0">أين صُرفت الأموال</h3><div class="bars" id="bars"></div></div>
+<div class="card"><h3 data-t="latest" style="margin-top:0">آخر العمليات</h3><div class="list" id="latest"></div></div>
+</div>
+</section>
+<section class="view" id="v-add">
+<h2 data-t="addTitle">تسجيل فاتورة أو عملية</h2>
+<form id="f">
+<div class="seg" id="kind"><button type="button" data-k="expense" class="on" data-t="expense">مصروف</button><button type="button" data-k="income" data-t="income">إيراد</button><button type="button" data-k="doc" data-t="doc">مستند فقط</button></div>
+<div class="two"><label><span data-t="amount">المبلغ</span><input id="amt" type="number" inputmode="decimal" min="0" step="any" required></label>
+<label><span data-t="cur">العملة</span><select id="cur"></select></label></div>
+<label><span data-t="cat">البند</span><select id="cat"></select></label>
+<label><span data-t="date">التاريخ</span><input id="date" type="date" required></label>
+<label><span data-t="desc">الوصف — لماذا صُرف المبلغ؟</span><textarea id="desc" required maxlength="600"></textarea></label>
+<div><div class="drop" id="drop" tabindex="0" role="button" data-t="files">📎 أرفق صور الفواتير أو ملفات PDF</div>
+<input id="file" type="file" accept="image/*,application/pdf" multiple hidden><div class="thumbs" id="pend" style="margin-top:8px"></div></div>
+<button class="btn" id="save" data-t="save">حفظ</button>
+</form>
+</section>
+<section class="view" id="v-log">
+<h2 data-t="logTitle">السجل المالي</h2>
+<div class="filters"><input id="q" type="search" data-tp="search" placeholder="بحث"><select id="fm"></select><select id="ft"></select></div>
+<div class="list" id="log"></div>
+</section>
+<section class="view" id="v-let">
+<h2 data-t="letTitle">الخطابات الشهرية</h2>
+<div class="filters" style="grid-template-columns:1fr auto"><select id="lm"></select><button class="btn ghost" id="copy" data-t="copy">نسخ</button></div>
+<div id="adminBox" hidden style="gap:8px;flex-wrap:wrap;margin-bottom:14px"><button class="btn" id="gen" data-t="gen">إنشاء خطاب الشهر</button><button class="btn ghost" id="edit" data-t="edit">تعديل</button></div>
+<div class="letter" id="letter"></div>
+<textarea id="letEd" hidden style="min-height:420px;margin-top:10px"></textarea>
+<button class="btn" id="letSave" hidden style="margin-top:10px" data-t="saveLet">حفظ ونشر الخطاب</button>
+<div class="card" style="margin-top:16px"><h3 data-t="monthTable" style="margin-top:0">تفاصيل الشهر</h3><div style="overflow-x:auto"><table id="mt"></table></div></div>
+</section>
+<section class="view" id="v-adm">
+<h2 data-t="admTitle">لوحة المدير</h2>
+<div class="stats" id="stats"></div>
+<div class="card"><h3 data-t="people" style="margin-top:0">الأعضاء المسجّلون</h3><div class="scroll"><table id="pt"></table></div></div>
+<div class="card" style="margin-top:16px"><h3 data-t="activity" style="margin-top:0">سجل النشاط الكامل</h3><select id="ap" style="margin-bottom:6px"></select><div id="act"></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost" id="expE" data-t="expE">نسخ كل العمليات (CSV)</button><button class="btn ghost" id="expA" data-t="expA">نسخ سجل النشاط (CSV)</button><button class="btn ghost" id="expP" data-t="expP">نسخ بيانات الأعضاء (CSV)</button></div>
+<textarea id="expBox" readonly hidden style="margin-top:10px;min-height:200px;direction:ltr"></textarea>
+</section>
+</div></main>
+</div>
+<!-- profile -->
+<div class="modal" id="profM"><div class="card"><h2 data-t="profile">حسابي</h2>
+<form id="pf"><label><span data-t="fName">الاسم الكامل</span><input id="pName" required maxlength="60"></label>
+<label><span data-t="fPhone">رقم الهاتف (اختياري)</span><input id="pPhone" type="tel" maxlength="25" dir="ltr"></label>
+<label><span data-t="fRole">صفتك في الملتقى (اختياري)</span><input id="pRole" maxlength="60"></label>
+<p class="meta" id="pEmail" dir="ltr" style="margin:0"></p>
+<button class="btn" data-t="save">حفظ</button>
+<button type="button" class="btn ghost" id="install" hidden data-t="install">📲 تثبيت التطبيق</button>
+<p class="meta" data-t="installHint" style="margin:0">لإضافة التطبيق للشاشة الرئيسية: في آيفون اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، وفي أندرويد من قائمة ⋮ اختر «تثبيت التطبيق».</p>
+<div style="display:flex;gap:8px"><button type="button" class="btn ghost" id="pClose" style="flex:1" data-t="close">إغلاق</button><button type="button" class="btn ghost" id="signOut" style="flex:1" data-t="signOut">تسجيل الخروج</button></div>
+</form></div></div>
+<!-- new password after reset link -->
+<div class="modal" id="passM"><div class="card"><h2 data-t="newPass">كلمة مرور جديدة</h2>
+<form id="passF"><input id="np" type="password" minlength="6" required autocomplete="new-password" dir="ltr"><button class="btn" data-t="save">حفظ</button></form></div></div>
+<div class="modal" id="imgM"><img id="bigImg" alt=""></div>
+<div class="toast" id="toast"></div>
+<div class="setup card" id="setupMsg" hidden><h2>⚙️ التطبيق يحتاج إعداداً</h2><p>افتح ملف <b>config.js</b> وضع رابط مشروع Supabase والمفتاح العام وبريد المدير، ثم ارفع الملفات من جديد.</p><p dir="ltr">Open <b>config.js</b> and fill in your Supabase URL, publishable key and admin email.</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const C=window.APP_CONFIG||{};
+const T={
+ar:{name:"ملتقى شباب اليمن",tag:"سجل الشفافية المالية",tSum:"الملخص",tAdd:"إضافة",tLog:"السجل",tLet:"الخطابات",tAdm:"المدير",byCat:"أين صُرفت الأموال",latest:"آخر العمليات",addTitle:"تسجيل فاتورة أو عملية",expense:"مصروف",income:"إيراد",doc:"مستند فقط",amount:"المبلغ",cur:"العملة",cat:"البند",date:"التاريخ",desc:"الوصف — لماذا صُرف المبلغ؟",files:"📎 أرفق صور الفواتير أو ملفات PDF",save:"حفظ",saveLet:"حفظ ونشر الخطاب",logTitle:"السجل المالي",search:"بحث بالوصف أو الاسم",letTitle:"الخطابات الشهرية",copy:"نسخ",gen:"إنشاء خطاب الشهر",edit:"تعديل",monthTable:"تفاصيل الشهر",balance:"الرصيد الكلي",month:"هذا الشهر",in:"إيرادات",out:"مصروفات",allM:"كل الأشهر",allT:"كل الأنواع",empty:"لا توجد عمليات بعد. ابدأ بإضافة أول فاتورة.",noLet:"لم يُنشر خطاب لهذا الشهر بعد.",by:"بواسطة",verify:"اعتماد",verified:"✓ معتمد",del:"حذف",admin:"المدير",saved:"تم الحفظ",copied:"تم النسخ",loading:"جارِ التحميل…",uploading:"جارِ رفع الملفات…",sumOf:"ملخص شهر",item:"البيان",confirm:"اضغط مرة أخرى للتأكيد",admTitle:"لوحة المدير",people:"الأعضاء المسجّلون",activity:"سجل النشاط الكامل",expE:"نسخ كل العمليات (CSV)",expA:"نسخ سجل النشاط (CSV)",expP:"نسخ بيانات الأعضاء (CSV)",privacy:"يُحفظ اسمك ووقت زيارتك وما تضيفه، وتطّلع عليه إدارة الملتقى.",sMem:"أعضاء",sVis:"زيارات",sEnt:"عمليات",sFil:"ملفات مرفوعة",sDel:"محذوفات",pName:"الاسم",pEmail:"البريد",pPhone:"الهاتف",pRole:"الصفة",pVis:"الزيارات",pFirst:"تاريخ التسجيل",pLast:"آخر زيارة",pEnt:"أضاف",pDev:"الجهاز",allP:"كل الأعضاء",aVisit:"دخل التطبيق",aAdd:"أضاف",aDel:"حذف",aOk:"اعتمد",aLetter:"نشر خطاب",aName:"غيّر اسمه إلى",aRestore:"استعاد",aProfile:"حدّث بياناته",restore:"استعادة",noAct:"لا يوجد نشاط بعد.",fName:"الاسم الكامل",fPhone:"رقم الهاتف (اختياري)",fRole:"صفتك في الملتقى (اختياري)",login:"تسجيل الدخول",register:"حساب جديد",email:"البريد الإلكتروني",password:"كلمة المرور",passNew:"كلمة المرور (٦ أحرف على الأقل)",forgot:"نسيت كلمة المرور؟",createAcc:"إنشاء الحساب",profile:"حسابي",signOut:"تسجيل الخروج",close:"إغلاق",install:"📲 تثبيت التطبيق",installHint:"لإضافة التطبيق للشاشة الرئيسية: في آيفون اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، وفي أندرويد من قائمة ⋮ اختر «تثبيت التطبيق».",newPass:"كلمة مرور جديدة",checkEmail:"تم إنشاء الحساب ✓ افتح بريدك واضغط رابط التأكيد، ثم سجّل الدخول.",resetSent:"أرسلنا رابط تغيير كلمة المرور إلى بريدك.",typeEmail:"اكتب بريدك أولاً ثم اضغط «نسيت كلمة المرور».",badLogin:"البريد أو كلمة المرور غير صحيحة.",exists:"هذا البريد مسجّل من قبل، سجّل الدخول.",netErr:"تعذّر الاتصال. تحقق من الإنترنت وحاول مجدداً.",badEmail:"تحقق من كتابة البريد الإلكتروني.",offline:"أنت غير متصل بالإنترنت — البيانات المعروضة قد لا تكون محدّثة.",
+cats:{rent:"إيجار ومقر",events:"فعاليات وأنشطة",transport:"مواصلات",food:"ضيافة وطعام",print:"طباعة وقرطاسية",equip:"معدات وأجهزة",aid:"مساعدات للأعضاء",services:"خدمات واتصالات",subs:"اشتراكات الأعضاء",donation:"تبرعات ودعم",other:"أخرى"}},
+en:{name:"Yemen Youth Forum",tag:"Financial transparency ledger",tSum:"Summary",tAdd:"Add",tLog:"Ledger",tLet:"Letters",tAdm:"Admin",byCat:"Where the money went",latest:"Latest entries",addTitle:"Record a bill or transaction",expense:"Expense",income:"Income",doc:"Document only",amount:"Amount",cur:"Currency",cat:"Category",date:"Date",desc:"Description — what was it for?",files:"📎 Attach bill photos or PDFs",save:"Save",saveLet:"Save & publish letter",logTitle:"Financial ledger",search:"Search description or name",letTitle:"Monthly letters",copy:"Copy",gen:"Generate this month's letter",edit:"Edit",monthTable:"Month details",balance:"Total balance",month:"This month",in:"Income",out:"Expenses",allM:"All months",allT:"All types",empty:"No entries yet. Start by adding the first bill.",noLet:"No letter has been published for this month yet.",by:"by",verify:"Approve",verified:"✓ Approved",del:"Delete",admin:"Admin",saved:"Saved",copied:"Copied",loading:"Loading…",uploading:"Uploading files…",sumOf:"Summary for",item:"Item",confirm:"Tap again to confirm",admTitle:"Admin panel",people:"Registered members",activity:"Full activity log",expE:"Copy all entries (CSV)",expA:"Copy activity log (CSV)",expP:"Copy members data (CSV)",privacy:"Your name, visit times and what you add are saved and visible to the forum's admin.",sMem:"Members",sVis:"Visits",sEnt:"Entries",sFil:"Files uploaded",sDel:"Deleted",pName:"Name",pEmail:"Email",pPhone:"Phone",pRole:"Role",pVis:"Visits",pFirst:"Registered",pLast:"Last visit",pEnt:"Added",pDev:"Device",allP:"Everyone",aVisit:"Opened the app",aAdd:"Added",aDel:"Deleted",aOk:"Approved",aLetter:"Published letter for",aName:"Changed name to",aRestore:"Restored",aProfile:"Updated their details",restore:"Restore",noAct:"No activity yet.",fName:"Full name",fPhone:"Phone number (optional)",fRole:"Your role in the forum (optional)",login:"Sign in",register:"New account",email:"Email",password:"Password",passNew:"Password (at least 6 characters)",forgot:"Forgot password?",createAcc:"Create account",profile:"My account",signOut:"Sign out",close:"Close",install:"📲 Install app",installHint:"To add the app to your home screen: on iPhone tap Share then “Add to Home Screen”; on Android open the ⋮ menu and choose “Install app”.",newPass:"New password",checkEmail:"Account created ✓ Open your email and tap the confirmation link, then sign in.",resetSent:"We sent a password reset link to your email.",typeEmail:"Type your email first, then tap “Forgot password”.",badLogin:"Wrong email or password.",exists:"This email is already registered — please sign in.",netErr:"Couldn't connect. Check your internet and try again.",badEmail:"Check the email address.",offline:"You're offline — the data shown may be out of date.",
+cats:{rent:"Rent & venue",events:"Events & activities",transport:"Transport",food:"Hospitality & food",print:"Printing & stationery",equip:"Equipment",aid:"Member aid",services:"Services & telecom",subs:"Member subscriptions",donation:"Donations & support",other:"Other"}}};
+const CUR={YER:["ر.ي","YER"],SAR:["ر.س","SAR"],USD:["$","USD"],TRY:["ل.ت","TRY"],EGP:["ج.م","EGP"]};
+const $=s=>document.querySelector(s);
+const ls={get(k,d){try{return localStorage.getItem(k)??d}catch{return d}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let L=ls.get("lang","ar"),kind="expense",pending=[],started=false,deferredInstall=null;
+let sb=null,uid=null,myEmail="",admin=false;
+let entries=[],profiles={},letters={},info={},activity=[],delMap={};
+const t=k=>T[L][k]??k;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const loc=()=>L=="ar"?"ar-EG":"en-US";
+const nf=n=>Number(n||0).toLocaleString(loc(),{maximumFractionDigits:2});
+const money=(n,c)=>`${nf(n)} ${(CUR[c]||[c,c])[L=="ar"?0:1]}`;
+const ym=d=>(d||"").slice(0,7);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const thisM=today().slice(0,7);
+const mName=m=>{const[y,mo]=m.split("-");return new Date(+y,+mo-1,1).toLocaleDateString(loc(),{month:"long",year:"numeric"})};
+const when=x=>x?new Date(x).toLocaleString(loc(),{dateStyle:"medium",timeStyle:"short"}):"—";
+const pName=id=>profiles[id]?.name||"—";
+const who=e=>pName(e.by);
+const norm=r=>({...r,date:r.edate,desc:r.descr,by:r.author,amount:+r.amount||0,files:r.files||[],_raw:r});
+function toast(m){const x=$("#toast");x.textContent=m;x.classList.add("on");clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove("on"),2600)}
+function status(m){const s=$("#status");s.hidden=!m;s.textContent=m||""}
+function authMsg(m,good){const x=$("#authMsg");x.hidden=!m;x.textContent=m||"";x.classList.toggle("good",!!good)}
+function dev(){const u=navigator.userAgent;const st=matchMedia("(display-mode: standalone)").matches||navigator.standalone;return(/Mobi|Android|iPhone/i.test(u)?"📱 ":"💻 ")+(/iPhone|iPad/.test(u)?"iOS":/Android/.test(u)?"Android":/Windows/.test(u)?"Windows":/Mac/.test(u)?"Mac":/Linux/.test(u)?"Linux":"")+(st?" · App":"")}
+function errText(e){const m=(e?.message||"")+"";if(/Invalid login/i.test(m))return t("badLogin");if(/already registered|already exists/i.test(m))return t("exists");if(/fetch|network/i.test(m))return t("netErr");return m||t("netErr")}
+function totals(list){const o={};for(const e of list){if(e.type=="doc")continue;const c=o[e.cur]||(o[e.cur]={in:0,out:0});e.type=="income"?c.in+=e.amount:c.out+=e.amount}return o}
+function months(){const s=new Set([thisM,...entries.map(e=>ym(e.date)),...Object.keys(letters)]);return[...s].filter(Boolean).sort().reverse()}
+function applyLang(){
+document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t(n.dataset.t));
+document.querySelectorAll("[data-tp]").forEach(n=>n.placeholder=t(n.dataset.tp));
+$("#lang").textContent=$("#lang2").textContent=L=="ar"?"English":"العربية";document.title=t("name");
+const cv=$("#cat").value;$("#cat").innerHTML=Object.keys(T.ar.cats).map(c=>`<option value="${c}">${T[L].cats[c]}</option>`).join("");$("#cat").value=cv||"other";
+const cu=$("#cur").value||ls.get("cur","YER");$("#cur").innerHTML=Object.keys(CUR).map(c=>`<option value="${c}">${CUR[c][L=="ar"?0:1]} — ${c}</option>`).join("");$("#cur").value=cu;
+const ft=$("#ft").value;$("#ft").innerHTML=`<option value="">${t("allT")}</option>`+["expense","income","doc"].map(k=>`<option value="${k}">${t(k)}</option>`).join("");$("#ft").value=ft;
+if(started)renderAll();
+}
+/* ---------- render ---------- */
+function renderAll(){renderWho();renderLedger();renderSum();renderLog();renderLetters();if(admin)renderAdmin()}
+function renderWho(){$("#who").innerHTML=(admin?`<b>${esc(t("admin"))}</b> · `:"")+esc(profiles[uid]?.name||"👤")}
+function renderLedger(){
+const all=totals(entries),mo=totals(entries.filter(e=>ym(e.date)==thisM));
+const curs=Object.keys(all);if(!curs.length)curs.push(ls.get("cur","YER"));
+$("#ledger").innerHTML=curs.map(c=>{const a=all[c]||{in:0,out:0},m=mo[c]||{in:0,out:0};
+return `<div class="tile"><small>${t("balance")} · ${c}</small><div class="big">${money(a.in-a.out,c)}</div>
+<div class="row"><span>${t("month")} · ${t("in")}</span><span class="inc">+${money(m.in,c)}</span></div>
+<div class="row"><span>${t("month")} · ${t("out")}</span><span class="exp">−${money(m.out,c)}</span></div></div>`}).join("");
+}
+function entHTML(e,full){
+const icon={expense:"−",income:"+",doc:"▤"}[e.type]||"•";
+const files=e.files.map(f=>/pdf/.test(f.type)?`<a class="pdf" href="${esc(f.url)}" target="_blank" rel="noopener">PDF</a>`:`<img src="${esc(f.url)}" data-big="${esc(f.url)}" alt="" loading="lazy">`).join("");
+const mine=e.by&&e.by===uid;
+return `<div class="card ent"><div class="ico ${esc(e.type)}">${icon}</div>
+<div><div>${esc(e.desc)}</div><div class="meta">${esc(T[L].cats[e.cat]||e.cat)} · ${esc(e.date)} · ${t("by")} ${esc(who(e))}</div></div>
+<div class="amt ${esc(e.type)}">${e.type=="doc"?"":money(e.amount,e.cur)}</div>
+${full||files?`<div class="acts">${files?`<div class="thumbs">${files}</div>`:""}
+${full?`${e.ok?`<span class="ok">${t("verified")}</span>`:admin?`<button class="mini" data-ok="${esc(e.id)}">${t("verify")}</button>`:""}
+${admin||mine?`<button class="mini" data-del="${esc(e.id)}">${t("del")}</button>`:""}`:""}</div>`:""}</div>`;
+}
+function renderSum(){
+$("#sumTitle").textContent=`${t("sumOf")} ${mName(thisM)}`;
+const by={};for(const e of entries)if(ym(e.date)==thisM&&e.type=="expense"){const k=e.cat+"|"+e.cur;by[k]=(by[k]||0)+e.amount}
+const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...rows.map(r=>r[1]));
+$("#bars").innerHTML=rows.length?rows.map(([k,v])=>{const[c,cur]=k.split("|");return `<div class="bar"><div class="l"><span>${esc(T[L].cats[c]||c)}</span><span>${money(v,cur)}</span></div><div class="t"><i style="width:${(v/max*100).toFixed(1)}%"></i></div></div>`}).join(""):`<div class="empty">${t("empty")}</div>`;
+$("#latest").innerHTML=entries.slice(0,5).map(e=>entHTML(e,false)).join("")||`<div class="empty">${t("empty")}</div>`;
+}
+function renderLog(){
+const ms=months(),fm=$("#fm").value;
+$("#fm").innerHTML=`<option value="">${t("allM")}</option>`+ms.map(m=>`<option value="${m}">${mName(m)}</option>`).join("");$("#fm").value=fm;
+const q=$("#q").value.trim().toLowerCase(),ft=$("#ft").value;
+const list=entries.filter(e=>(!fm||ym(e.date)==fm)&&(!ft||e.type==ft)&&(!q||(e.desc+" "+who(e)).toLowerCase().includes(q)));
+$("#log").innerHTML=list.map(e=>entHTML(e,true)).join("")||`<div class="empty">${t("empty")}</div>`;
+}
+function monthData(m){const list=entries.filter(e=>ym(e.date)==m).sort((a,b)=>a.date<b.date?-1:1);return{list,prev:totals(entries.filter(e=>ym(e.date)<m)),cur:totals(list)}}
+function renderLetters(){
+const ms=months(),m=$("#lm").value||thisM;
+$("#lm").innerHTML=ms.map(x=>`<option value="${x}">${mName(x)}</option>`).join("");$("#lm").value=m;
+$("#letter").textContent=letters[m]?.text||t("noLet");
+$("#adminBox").hidden=!admin;$("#adminBox").style.display=admin?"flex":"";
+const{list}=monthData(m);
+$("#mt").innerHTML=`<tr><th>${t("date")}</th><th>${t("item")}</th><th>${t("cat")}</th><th style="text-align:end">${t("amount")}</th></tr>`+
+list.filter(e=>e.type!="doc").map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.desc)}</td><td>${esc(T[L].cats[e.cat]||e.cat)}</td><td class="n amt ${e.type}">${e.type=="income"?"+":"−"}${money(e.amount,e.cur)}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">${t("empty")}</td></tr>`;
+}
+function templateLetter(m){
+const{list,prev,cur}=monthData(m),A=T.ar,cs=new Set([...Object.keys(prev),...Object.keys(cur)]);
+const mn=new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString("ar-EG",{month:"long",year:"numeric"});
+const mo=(n,c)=>`${Number(n||0).toLocaleString("ar-EG",{maximumFractionDigits:2})} ${(CUR[c]||[c])[0]}`;
+let s=`بسم الله الرحمن الرحيم\n\nإلى أعضاء ملتقى شباب اليمن الكرام،\nالسلام عليكم ورحمة الله وبركاته،\n\nنضع بين أيديكم التقرير المالي لشهر ${mn}، حرصاً منا على الشفافية الكاملة في كل ما يُصرف من أموال الملتقى.\n`;
+for(const c of cs){const p=prev[c]||{in:0,out:0},x=cur[c]||{in:0,out:0},o=p.in-p.out;
+s+=`\n— بعملة ${c}:\nالرصيد في بداية الشهر: ${mo(o,c)}\nإجمالي الإيرادات: ${mo(x.in,c)}\nإجمالي المصروفات: ${mo(x.out,c)}\nالرصيد في نهاية الشهر: ${mo(o+x.in-x.out,c)}\n`}
+const inc=list.filter(e=>e.type=="income"),exp=list.filter(e=>e.type=="expense");
+if(inc.length)s+=`\nأولاً: الإيرادات\n`+inc.map((e,i)=>`${i+1}. ${e.desc} (${A.cats[e.cat]||e.cat}) — ${mo(e.amount,e.cur)} بتاريخ ${e.date}`).join("\n")+"\n";
+if(exp.length)s+=`\n${inc.length?"ثانياً":"أولاً"}: المصروفات\n`+exp.map((e,i)=>`${i+1}. ${e.desc} (${A.cats[e.cat]||e.cat}) — ${mo(e.amount,e.cur)} بتاريخ ${e.date}، سجّلها ${who(e)}`).join("\n")+"\n";
+if(!list.length)s+=`\nلم تُسجَّل أي عمليات مالية خلال هذا الشهر.\n`;
+return s+`\nجميع الفواتير والمستندات محفوظة في سجل الملتقى ومتاحة للاطلاع.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nإدارة ملتقى شباب اليمن`;
+}
+function actText(a){const d=a.detail||{},A={visit:"aVisit",add:"aAdd",del:"aDel",ok:"aOk",letter:"aLetter",name:"aName",restore:"aRestore",profile:"aProfile"}[a.act]||a.act;
+const e=d.e||d,amt=e.type&&e.type!="doc"?" "+money(e.amount,e.cur):"";
+if(a.act=="visit")return t(A)+(d.dev?" · "+esc(d.dev):"");
+if(a.act=="letter")return `${t(A)} ${esc(mName(d.month||thisM))}`;
+if(a.act=="name")return `${t(A)} ${esc(d.name)}`;
+if(a.act=="profile")return t(A);
+return `${t(A)}: ${esc(e.type?t(e.type):"")}${amt} — ${esc(e.descr||e.desc||"")}${(e.files?.length||d.files)?` · 📎${e.files?.length||d.files}`:""}`}
+function renderAdmin(){
+const ids=[...new Set([...Object.keys(profiles),...Object.keys(info)])];
+const dels=activity.filter(a=>a.act=="del"&&a.detail?.id&&!entries.some(e=>e.id==a.detail.id));delMap={};dels.forEach(a=>delMap[a.detail.id]=a.detail.e);
+const stat=(n,k)=>`<div class="card"><b>${nf(n)}</b><span class="meta">${t(k)}</span></div>`;
+$("#stats").innerHTML=stat(ids.length,"sMem")+stat(Object.values(info).reduce((s,x)=>s+(x.visits||0),0),"sVis")+stat(entries.length,"sEnt")+stat(entries.reduce((s,e)=>s+e.files.length,0),"sFil")+stat(dels.length,"sDel");
+const rows=ids.map(id=>({id,n:pName(id),x:info[id]||{}})).sort((a,b)=>(b.x.last_seen||"").localeCompare(a.x.last_seen||""));
+$("#pt").innerHTML=`<tr><th>${t("pName")}</th><th>${t("pEmail")}</th><th>${t("pPhone")}</th><th>${t("pRole")}</th><th>${t("pVis")}</th><th>${t("pFirst")}</th><th>${t("pLast")}</th><th>${t("pEnt")}</th><th>${t("pDev")}</th></tr>`+
+rows.map(r=>`<tr><td>${esc(r.n)}${r.id==uid?" ★":""}</td><td dir="ltr">${esc(r.x.email||"")}</td><td dir="ltr">${esc(r.x.phone||"")}</td><td>${esc(r.x.position||"")}</td><td class="n">${nf(r.x.visits||0)}</td><td>${when(r.x.created_at)}</td><td>${when(r.x.last_seen)}</td><td class="n">${nf(entries.filter(e=>e.by==r.id).length)}</td><td>${esc(r.x.device||"")}</td></tr>`).join("");
+const ap=$("#ap").value;$("#ap").innerHTML=`<option value="">${t("allP")}</option>`+rows.map(r=>`<option value="${esc(r.id)}">${esc(r.n)}</option>`).join("");$("#ap").value=ap;
+const list=activity.filter(a=>!ap||a.author==ap).slice(0,400);
+$("#act").innerHTML=list.map(a=>`<div class="act"><div><b>${esc(pName(a.author))}</b> · ${actText(a)}</div><div>${a.act=="del"&&delMap[a.detail?.id]?`<button class="mini" data-rs="${esc(a.detail.id)}">${t("restore")}</button>`:""}</div><div class="meta">${when(a.at)}</div></div>`).join("")||`<div class="empty">${t("noAct")}</div>`;
+}
+/* ---------- data ---------- */
+async function fetchT(tb){
+if(tb=="entries"){const{data,error}=await sb.from("entries").select("*").order("edate",{ascending:false}).order("created_at",{ascending:false}).limit(5000);if(error)throw error;entries=data.map(norm)}
+if(tb=="profiles"){const{data,error}=await sb.from("profiles").select("id,name");if(error)throw error;profiles={};data.forEach(p=>profiles[p.id]=p)}
+if(tb=="letters"){const{data,error}=await sb.from("letters").select("*");if(error)throw error;letters={};data.forEach(l=>letters[l.month]={text:l.body})}
+if(tb=="member_info"){const{data,error}=await sb.from("member_info").select("*");if(error)throw error;info={};data.forEach(m=>info[m.id]=m)}
+if(tb=="activity"){const{data,error}=await sb.from("activity").select("*").order("at",{ascending:false}).limit(5000);if(error)throw error;activity=data}
+}
+const tables=()=>["entries","profiles","letters","member_info",...(admin?["activity"]:[])];
+async function refreshAll(){try{await Promise.all(tables().map(fetchT));status(navigator.onLine?"":t("offline"))}catch(e){status(errText(e))}renderAll()}
+const timers={};
+function later(tb){clearTimeout(timers[tb]);timers[tb]=setTimeout(async()=>{try{await fetchT(tb);renderAll()}catch{}},250)}
+function logAct(act,detail){sb.from("activity").insert({act,detail:detail||{}}).then(({error})=>{if(!error&&admin)later("activity")})}
+async function compress(f){
+if(!f.type.startsWith("image/")||f.size<350000)return f;
+try{const bmp=await createImageBitmap(f);const s=Math.min(1,1800/Math.max(bmp.width,bmp.height));const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));return b&&b.size<f.size?new File([b],"photo.jpg",{type:"image/jpeg"}):f}catch{return f}
+}
+async function start(session){
+if(started)return;started=true;
+uid=session.user.id;myEmail=(session.user.email||"").toLowerCase();admin=!!C.ADMIN_EMAIL&&myEmail===C.ADMIN_EMAIL.toLowerCase();
+$("#auth").hidden=true;$("#app").hidden=false;document.body.classList.remove("noapp");$("#admTab").hidden=!admin;status(t("loading"));
+await refreshAll();
+let ch=sb.channel("yyf-live");tables().forEach(tb=>{ch=ch.on("postgres_changes",{event:"*",schema:"public",table:tb},()=>later(tb))});ch.subscribe();
+let fresh=true;try{fresh=!sessionStorage.getItem("yyf-v");sessionStorage.setItem("yyf-v","1")}catch{}
+if(fresh){const d=dev();sb.rpc("touch_visit",{dev:d}).then(()=>{});logAct("visit",{dev:d})}
+}
+function showAuth(){started=false;uid=null;admin=false;$("#app").hidden=true;$("#auth").hidden=false;document.body.classList.add("noapp")}
+/* ---------- events ---------- */
+const flip=()=>{L=L=="ar"?"en":"ar";ls.set("lang",L);applyLang()};$("#lang").onclick=flip;$("#lang2").onclick=flip;
+$("#authSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#authSeg button").forEach(x=>x.classList.toggle("on",x==b));$("#loginF").hidden=b.dataset.a!="login";$("#regF").hidden=b.dataset.a=="login";authMsg("")};
+$("#loginF").onsubmit=async e=>{e.preventDefault();authMsg("");const b=e.submitter;b.disabled=true;
+const{error}=await sb.auth.signInWithPassword({email:$("#lEmail").value.trim(),password:$("#lPass").value});b.disabled=false;if(error)authMsg(errText(error))};
+$("#regF").onsubmit=async e=>{e.preventDefault();authMsg("");const b=e.submitter;b.disabled=true;
+const em=$("#rEmail").value.trim(),pw=$("#rPass").value;
+try{const r=await fetch(C.SUPABASE_URL+"/functions/v1/register",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.SUPABASE_KEY},body:JSON.stringify({email:em,password:pw,name:$("#rName").value.trim(),phone:$("#rPhone").value.trim(),position:$("#rRole").value.trim()})});
+const j=await r.json().catch(()=>({}));
+if(!r.ok){b.disabled=false;return authMsg(j.error=="exists"?t("exists"):j.error=="bad_email"?t("badEmail"):j.error=="bad_password"?t("passNew"):t("netErr"))}
+const{error}=await sb.auth.signInWithPassword({email:em,password:pw});b.disabled=false;if(error)authMsg(errText(error))}catch(x){b.disabled=false;authMsg(t("netErr"))}};
+$("#forgot").onclick=async()=>{const em=$("#lEmail").value.trim();if(!em)return authMsg(t("typeEmail"));const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split("#")[0]});authMsg(error?errText(error):t("resetSent"),!error)};
+$("#passF").onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.updateUser({password:$("#np").value});if(error)return toast(errText(error));$("#passM").classList.remove("on");toast(t("saved"))};
+$("#who").onclick=()=>{$("#pName").value=profiles[uid]?.name||"";$("#pPhone").value=info[uid]?.phone||"";$("#pRole").value=info[uid]?.position||"";$("#pEmail").textContent=myEmail;$("#profM").classList.add("on")};
+$("#pClose").onclick=()=>$("#profM").classList.remove("on");
+$("#signOut").onclick=async()=>{$("#profM").classList.remove("on");await sb.auth.signOut();showAuth()};
+$("#pf").onsubmit=async e=>{e.preventDefault();const n=$("#pName").value.trim(),ph=$("#pPhone").value.trim(),rl=$("#pRole").value.trim(),old=profiles[uid]?.name;
+try{const a=await sb.from("profiles").update({name:n}).eq("id",uid);if(a.error)throw a.error;const b=await sb.from("member_info").update({phone:ph,position:rl}).eq("id",uid);if(b.error)throw b.error;
+if(old!=n)logAct("name",{name:n});else logAct("profile",{});$("#profM").classList.remove("on");toast(t("saved"));await fetchT("profiles");await fetchT("member_info");renderAll()}catch(x){toast(errText(x))}};
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x==b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id=="v-"+b.dataset.v));scrollTo({top:0,behavior:"smooth"})};
+$("#kind").onclick=e=>{const b=e.target.closest("button");if(!b)return;kind=b.dataset.k;document.querySelectorAll("#kind button").forEach(x=>x.classList.toggle("on",x==b));$("#amt").required=kind!="doc";$("#cat").value=kind=="income"?"donation":"other"};
+$("#drop").onclick=()=>$("#file").click();$("#drop").onkeydown=e=>{if(e.key=="Enter")$("#file").click()};
+$("#file").onchange=()=>{pending.push(...$("#file").files);$("#file").value="";drawPending()};
+function drawPending(){$("#pend").innerHTML=pending.map((f,i)=>f.type.startsWith("image/")?`<img src="${URL.createObjectURL(f)}" data-rm="${i}" alt="">`:`<span class="pdf" data-rm="${i}">PDF</span>`).join("")}
+$("#pend").onclick=e=>{const i=e.target.dataset.rm;if(i!=null){pending.splice(+i,1);drawPending()}};
+$("#q").oninput=renderLog;$("#fm").onchange=renderLog;$("#ft").onchange=renderLog;$("#lm").onchange=()=>{$("#letEd").hidden=$("#letSave").hidden=true;renderLetters()};$("#ap").onchange=renderAdmin;
+$("#cur").onchange=()=>ls.set("cur",$("#cur").value);
+document.body.addEventListener("click",async e=>{
+const big=e.target.dataset?.big;if(big){$("#bigImg").src=big;$("#imgM").classList.add("on");return}
+if(e.target.closest("#imgM")){$("#imgM").classList.remove("on");return}
+const{ok,del,rs}=e.target.dataset||{};
+if(ok){const{error}=await sb.from("entries").update({ok:true}).eq("id",ok);if(error)return toast(errText(error));const en=entries.find(x=>x.id==ok)||{};logAct("ok",{type:en.type,amount:en.amount,cur:en.cur,descr:en.desc});later("entries")}
+if(del){if(!e.target._c){e.target._c=1;e.target.textContent=t("confirm");return}const en=entries.find(x=>x.id==del);const{error}=await sb.from("entries").delete().eq("id",del);if(error)return toast(errText(error));if(en)logAct("del",{id:del,e:en._raw});later("entries")}
+if(rs&&delMap[rs]){const{error}=await sb.from("entries").insert(delMap[rs]);if(error)return toast(errText(error));logAct("restore",{e:delMap[rs]});toast(t("saved"));later("entries")}
+});
+$("#f").onsubmit=async e=>{
+e.preventDefault();const amt=parseFloat($("#amt").value);if(kind!="doc"&&!(amt>0))return $("#amt").focus();
+const b=$("#save");b.disabled=true;
+try{const files=[];
+if(pending.length){b.textContent=t("uploading");
+for(const raw of pending){const f=await compress(raw);const ext=(f.type=="application/pdf"?"pdf":(f.type.split("/")[1]||"jpg")).replace(/[^a-z0-9]/g,"");
+const path=`${uid}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+const up=await sb.storage.from("receipts").upload(path,f,{contentType:f.type});if(up.error)throw up.error;
+files.push({path,url:sb.storage.from("receipts").getPublicUrl(path).data.publicUrl,type:f.type})}}
+const row={type:kind,amount:kind=="doc"?0:amt,cur:$("#cur").value,cat:$("#cat").value,edate:$("#date").value,descr:$("#desc").value.trim(),files,author:uid};
+const{error}=await sb.from("entries").insert(row);if(error)throw error;
+logAct("add",{type:row.type,amount:row.amount,cur:row.cur,descr:row.descr.slice(0,200),files:files.length});
+pending=[];drawPending();$("#amt").value="";$("#desc").value="";toast(t("saved"));later("entries");
+}catch(x){toast(errText(x))}
+b.disabled=false;b.textContent=t("save");
+};
+$("#gen").onclick=()=>{const m=$("#lm").value;$("#letEd").value=templateLetter(m);$("#letEd").hidden=$("#letSave").hidden=false;$("#letEd").focus()};
+$("#edit").onclick=()=>{const m=$("#lm").value;$("#letEd").value=letters[m]?.text||templateLetter(m);$("#letEd").hidden=$("#letSave").hidden=false};
+$("#letSave").onclick=async()=>{const m=$("#lm").value;const{error}=await sb.from("letters").upsert({month:m,body:$("#letEd").value,updated_at:new Date().toISOString()});if(error)return toast(errText(error));
+$("#letEd").hidden=$("#letSave").hidden=true;logAct("letter",{month:m});toast(t("saved"));later("letters")};
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#letter").textContent);toast(t("copied"))}catch{const r=document.createRange();r.selectNodeContents($("#letter"));getSelection().removeAllRanges();getSelection().addRange(r)}};
+const csv=rows=>"﻿"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+async function exportText(s){const b=$("#expBox");b.value=s;b.hidden=false;try{await navigator.clipboard.writeText(s);toast(t("copied"))}catch{b.select()}}
+const plain=h=>h.replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&");
+$("#expE").onclick=()=>exportText(csv([["date","type","amount","currency","category","description","added_by","approved","files"],...entries.map(e=>[e.date,e.type,e.amount,e.cur,T.ar.cats[e.cat]||e.cat,e.desc,who(e),e.ok?"yes":"no",e.files.map(f=>f.url).join(" ")])]));
+$("#expA").onclick=()=>exportText(csv([["time","person","action","details"],...activity.map(a=>[a.at,pName(a.author),a.act,plain(actText(a))])]));
+$("#expP").onclick=()=>exportText(csv([["name","email","phone","role","visits","registered","last_visit","entries_added","device"],...[...new Set([...Object.keys(profiles),...Object.keys(info)])].map(id=>{const x=info[id]||{};return[pName(id),x.email,x.phone,x.position,x.visits||0,x.created_at,x.last_seen,entries.filter(e=>e.by==id).length,x.device]})]));
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#install").hidden=false});
+$("#install").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("#install").hidden=true};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&started)refreshAll()});
+addEventListener("online",()=>started&&refreshAll());addEventListener("offline",()=>status(t("offline")));
+/* ---------- boot ---------- */
+$("#date").value=today();applyLang();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!window.supabase||!C.SUPABASE_URL||/YOUR-PROJECT/.test(C.SUPABASE_URL)){$("#setupMsg").hidden=false}
+else{
+sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);
+sb.auth.onAuthStateChange((ev,s)=>{
+if(ev=="PASSWORD_RECOVERY"){$("#passM").classList.add("on")}
+if(s&&!started)setTimeout(()=>start(s),0);
+if(ev=="SIGNED_OUT")showAuth();
+});
+sb.auth.getSession().then(({data})=>{if(data.session)start(data.session);else showAuth()});
+}
+}
+</script>
+</body>
+</html>
