@@ -1,5 +1,5 @@
 // Offline shell for ملتقى شباب اليمن. Data always comes live from Supabase.
-const V = 'yyf-v1';
+const V = 'yyf-v2';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.json', 'logo.png', 'chevron.png', 'icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
